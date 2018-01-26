@@ -161,14 +161,14 @@ After the new decision has been added to the role should look like this:
 var role1: Role = new Role("East", [dec1, dec2, newDecision1], [ind2, ind3, ind4], 'AA3939');
 ```
 
-By doing this the new decision has been created and is visible to the chosen role, but it does not yet influence the indicators. To add the value of this decision to the game logic some modifications of the files in gameLogic is required. First the new decision must be added to decision.ts. Decision is an abstract class and the new decision only needs to be an empty class that extends this class in the same way as the two original decisions. The code below shows this. This can be found in the bottom of the file decision.ts. 
+By doing this the new decision has been created and is visible to the chosen role, but it does not yet influence the indicators. To add the value of this decision to the game logic some modifications of the files in gameLogic is required. First the new decision must be added to [decision.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/decision.ts). Decision is an abstract class and the new decision only needs to be an empty class that extends this class in the same way as the two original decisions. The code below shows this. This can be found in the bottom of the file [decision.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/decision.ts). 
 
 ```javascript
 export class NewDecision extends Decision {
 
 }
 ```
-Afterwards the new decision needs to be added to mainGameLogic.ts. First a new array needs to be introduced for the values of the new decision. To do this the new decision needs to be imported from the decision file using the code below.
+Afterwards the new decision needs to be added to [mainGameLogic.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/mainGameLogic.ts). First a new array needs to be introduced for the values of the new decision. To do this the new decision needs to be imported from the decision file using the code below.
 ```javascript
 import { EnergySubsidies, InvestmentInRenewables, NewDecision } from './decision';
 ```
@@ -195,11 +195,11 @@ Now the value of the new decision needs to be added to the game logic. This is d
 ```javascript
 this.newDecision[orgID].decisionValuePush = aNewDecision[orgID];
 ```
-The CalculateMonthValues function is invoked from the function executeTick in ModelDev.ts and the value of the new decision needs to be added as an argument to CalculateMonthValues here. Below it is shown how the value of the new decision is added. 
+The CalculateMonthValues function is invoked from the function executeTick in [ModelDev.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/ModelDev.ts) and the value of the new decision needs to be added as an argument to CalculateMonthValues here. Below it is shown how the value of the new decision is added. 
 ```javascript
 this.m_currentScenario.getGameLogic().CalculateMonthValues(this.m_time, this.m_time, [dec.East.SubEast, dec.West.SubWest], [dec.East.ResEast, dec.West.ResWest], [dec.East.newDec1, dec.West.newDec2]);
  ```               
-Finally to make this decision influence the indicators this needs to be added in availableData.ts. In this example we will show how this decision could influence GDP. First the new decision needs to be imported the same way as in mainGameLogic.ts. Then the new decision must be added as an argument to CalculateValue of GDP. The code below shows an example of how the new decision could influence the GDP. 
+Finally to make this decision influence the indicators this needs to be added in [availableData.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/availableData.ts). In this example we will show how this decision could influence GDP. First the new decision needs to be imported the same way as in [mainGameLogic.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/mainGameLogic.ts). Then the new decision must be added as an argument to CalculateValue of GDP. The code below shows an example of how the new decision could influence the GDP. 
 
 ```javascript
 let gdpValue = gdpLastMonth * (1 + newDecisionLastMonth * this.newDecisionImpactOnNextYearGDP
@@ -212,7 +212,7 @@ In this example a new constant has also been created:
 private newDecisionImpactOnNextYearGDP: number = -0.000025;
 ```
 
-CalculateValue is invoked from CalculateMonthValues in mainGameLogic.ts and the hence the value of the new decision needs to be added as an argument to CalculateValue here as well. The code below shows how this is done.
+CalculateValue is invoked from CalculateMonthValues in [mainGameLogic.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/mainGameLogic.ts) and the hence the value of the new decision needs to be added as an argument to CalculateValue here as well. The code below shows how this is done.
 ```javascript
 this.gdpPerPerson[orgID].CalculateValue(month, this.energySubsidies[orgID], this.investmentInRenewables[orgID], this.comfortableHousingTemperature[orgID], this.newDecision[orgID]);
 ```
