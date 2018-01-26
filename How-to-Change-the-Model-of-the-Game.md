@@ -39,7 +39,7 @@ The game logic has been implemented in the game based on the spreadsheet. There 
 *  keyPerformanceIndicators.ts contains the score 
 *  mainGameLogic.ts is resposible for binding it all together. 
 
-They are located in the [gamelogic folder](https://github.com/ReeemProject/REEEMgame-local/tree/master/ServerModel/gamelogic). The initial values of the indicators are defined in the file [Overlay.ts](https://github.com/Tokni/REEEMgame-local/tree/master/ServerModel/Overlay.ts).
+They are located in the [gamelogic folder](https://github.com/ReeemProject/REEEMgame-local/tree/master/ServerModel/gamelogic). The initial values of the indicators are defined in the file [Overlay.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/Overlay.ts).
 
 
 The calculations of indicators and scores are the same as in the spreadsheet. For instance looking at how the GDP is calculated again it can be observed that five constants are used and these correspond to the constants defined in the spreadsheet. Going into the _CalculateValue_ function the first three variables: _gdpLastMonth_, _energySubsidiesLastMonth_ and _investmentInRenewableLastMonth_, are the GDP from last month and the values of the two decisions. The auxiliary value, _sixMonthMinComfort_, called _6 month min avg hous temp comfort_ in the spreadsheet, is then calculated. Using these values the GDP is calculated as in the spreadsheet. The code is listed below. 
@@ -100,7 +100,7 @@ Changing the model can be divided into three stages:
 
 # Modifying Variables
 
-The first and most straightforward way of changing the model is to modify constants or the initial values of the indicators. The constants in the bottom of the spreadsheet are located in the different classes of _AvailableData.ts_. These can be modified to change how the indicators change during the simulation. The initial values of the indicators are located in the file _Overlay.ts_ as mentioned before. The data in _Overlay.ts_ is structured using JSON. The file contains data for every country, while the spreadsheet only lists the data for the countries of the two roles where EAST is Bulgaria and WEST is the Netherlands. The data from the code for Bulgaria is listed below along with the screenshot from the spreadsheet. _CO2 emissions_ from the spreadsheet corresponds to _emissionsCO2_, _comfort level_ corresponds to _housing_ and _GDP_ corresponds to _GDP_. The temperature in the spreadsheet is listed from June to June while in the code is listed from January to January. This initial data can be modified by modifying the numbers in the file. The code also contains data for drawing the countries on the map, which the spreadsheet does not. 
+The first and most straightforward way of changing the model is to modify constants or the initial values of the indicators. The constants in the bottom of the spreadsheet are located in the different classes of [AvailableData.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/availableData.ts). These can be modified to change how the indicators change during the simulation. The initial values of the indicators are located in the file [Overlay.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/Overlay.ts) as mentioned before. The data in _Overlay.ts_ is structured using JSON. The file contains data for every country, while the spreadsheet only lists the data for the countries of the two roles where EAST is Bulgaria and WEST is the Netherlands. The data from the code for Bulgaria is listed below along with the screenshot from the spreadsheet. _CO2 emissions_ from the spreadsheet corresponds to _emissionsCO2_, _comfort level_ corresponds to _housing_ and _GDP_ corresponds to _GDP_. The temperature in the spreadsheet is listed from June to June while in the code is listed from January to January. This initial data can be modified by modifying the numbers in the file. The code also contains data for drawing the countries on the map, which the spreadsheet does not. 
 
 ```
 { "type": "Feature", "id": "BGR", "properties": { "name": "Bulgaria", "emisionsCO2": { value: 5.4, east: 50, west: 50 }, "housing": 30, "GNP": 17512, "temp": [-0.6, 0.4, 3.9, 8.8, 13.6, 17.3, 19.6, 19.3, 15.9, 11.0, 5.6, 1.3], "neighboors": ["ROU", "TUR", "GRC", "MKD", "SRB"] }, "geometry": { "type": "Polygon", "coordinates": [[[22.65715, 44.234923], [22.944832, 43.823785], [23.332302, 43.897011], [24.100679, 43.741051], [25.569272, 43.688445], [26.065159, 43.943494], [27.2424, 44.175986], [27.970107, 43.812468], [28.558081, 43.707462], [28.039095, 43.293172], [27.673898, 42.577892], [27.99672, 42.007359], [27.135739, 42.141485], [26.117042, 41.826905], [26.106138, 41.328899], [25.197201, 41.234486], [24.492645, 41.583896], [23.692074, 41.309081], [22.952377, 41.337994], [22.881374, 41.999297], [22.380526, 42.32026], [22.545012, 42.461362], [22.436595, 42.580321], [22.604801, 42.898519], [22.986019, 43.211161], [22.500157, 43.642814], [22.410446, 44.008063], [22.65715, 44.234923]]] } },
@@ -109,7 +109,7 @@ The first and most straightforward way of changing the model is to modify consta
 
 ## Modifying Calculations
 
-Another way to change the model is to modify the calculations of the indicators and scores. The indicators are calculated using the _CalculateValue_ functions in the file _availableData.ts_. These functions, or the auxiliary functions, can be modified to change the development of the indicators over time. The code below shows the _CalculateValue_ function for GDP. To change how GDP is calculate the definition of _gdpValue_ can be modified in the function below.
+Another way to change the model is to modify the calculations of the indicators and scores. The indicators are calculated using the _CalculateValue_ functions in the file [AvailableData.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/availableData.ts). These functions, or the auxiliary functions, can be modified to change the development of the indicators over time. The code below shows the _CalculateValue_ function for GDP. To change how GDP is calculate the definition of _gdpValue_ can be modified in the function below.
 
 ```javascript
 CalculateValue(month: number, energySubsidies: EnergySubsidies, investmentInRenewables: InvestmentInRenewables,
@@ -127,7 +127,7 @@ CalculateValue(month: number, energySubsidies: EnergySubsidies, investmentInRene
 }
 ```
 
-The scores are calculated using the _CalculateScore_ functions in the file _keyPerformanceIndicators.ts_. These functions can be modified to change how the score is defined based on the indicators. The code below shows the _CalculateScore_ function for social score. To change how the social score is defined, the definition of _score_ can be modified in this function. 
+The scores are calculated using the _CalculateScore_ functions in the file [keyPerformanceIndicators.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/keyPerformanceIndicators.ts). These functions can be modified to change how the score is defined based on the indicators. The code below shows the _CalculateScore_ function for social score. To change how the social score is defined, the definition of _score_ can be modified in this function. 
 
 ```javascript
 CalculateScore(month: number, comfortableHousingTemperature: Array<ComfortableHousingTemperature>) {
@@ -142,7 +142,7 @@ CalculateScore(month: number, comfortableHousingTemperature: Array<ComfortableHo
 ```
 
 ## Introducing a new Decision
-A new decision can be introduced by adding it to the scenario in index.ts. In the default scenario there are four decisions: Heating subsidies and renewable investments for respectively EAST and WEST. A decision is created using the constructor of Decision.ts. A new example decision has been created to illustrate how this is done. The code below shows the new decision. The decision is created as a pair, one for each of the roles EAST and WEST.
+A new decision can be introduced by adding it to the scenario in [index.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/routes/index.ts). In the default scenario there are four decisions: Heating subsidies and renewable investments for respectively EAST and WEST. A decision is created using the constructor of Decision.ts. A new example decision has been created to illustrate how this is done. The code below shows the new decision. The decision is created as a pair, one for each of the roles EAST and WEST.
 ```javascript
 var newDecision1 = new Decision("newDec1", "New Decision", 0, 0, 100, "D", "New decision description");
 var newDecision2 = new Decision("newDec2", "New Decision", 0, 0, 100, "D", "New decision description");
