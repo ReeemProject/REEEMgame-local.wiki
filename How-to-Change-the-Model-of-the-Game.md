@@ -229,8 +229,9 @@ export class NewScoreKPI extends KeyPerformanceIndicators {
     CalculateScore(month: number, co2Emissions: Array<CO2Emissions>, comfortableHousingTemperature: Array<ComfortableHousingTemperature>) {
         let calculatedSum = 0;
         for (var organizationID = 0; organizationID <= 1; organizationID++) {
-            calculatedSum += co2Emissions[organizationID].getMonthsValue(month);
+            calculatedSum += co2Emissions[organizationID].getMonthsValue(month) *2;
             calculatedSum += comfortableHousingTemperature[organizationID].getMonthsValue(month);
+            calculatedSum = calculatedSum / 3;
         }
         let calculatedScore = calculatedSum / this.benchmark * this._multiplier;
         let score = calculatedScore > 100 ? 100 : (calculatedScore < 0 ? 0 : calculatedScore);
