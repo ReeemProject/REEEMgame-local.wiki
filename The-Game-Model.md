@@ -13,7 +13,7 @@ The score is a combination of three factors:
 * Economic score
 * Environmental score
 
-The indicators have an initial values defined by the developer and they change during the simulation based on participants decisions. The score is then calculated based on these indicators. The indicators and the score are calculated on a monthly basis. 
+The indicators have an initial values defined by the developer and they change during the simulation based on participants' decisions. The score is then calculated based on these indicators. The indicators and the score are calculated on a monthly basis. 
 
 ## The Spreadsheet
 
