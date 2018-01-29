@@ -9,4 +9,5 @@ and the returned scenario becomes:
 var ret: Scenario = new Scenario([role1, role2,role3, newRole], 2015, 1, 396, 2500, new GameLogic(2), "Scenario 2p","scenario2");
 ```
 This role does not have access to any decisions and has access to two of the indicators.
- 
+
+By doing this, the new role has been created. 
