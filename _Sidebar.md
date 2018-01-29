@@ -4,7 +4,7 @@
 
 [[How to Create and Delete Users]]
 
-[[Game Model]]
+[[The Game Model]]
 
 ## Changing the Game Model
 
