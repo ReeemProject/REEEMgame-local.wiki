@@ -15,3 +15,5 @@
 [[Introducing a new Decision]]
 
 [[Introducing a new Score Factor]]
+
+[[Introducing a new Role]]
