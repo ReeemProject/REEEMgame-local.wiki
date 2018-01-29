@@ -6,4 +6,4 @@
 
 [[Game Model]]
 
-# Changing the Game Model
+## Changing the Game Model
