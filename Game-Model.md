@@ -1,4 +1,3 @@
-# Game Model
 The game model and game logic is built up around indicators and participants decisions, and the score which is based on these factors. There are four indicators:
 * Air temperature
 * Comfort level
