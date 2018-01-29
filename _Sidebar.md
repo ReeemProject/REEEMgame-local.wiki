@@ -1,6 +1,6 @@
 # Overview
 
-[[Home]]
+[[About]]
 
 [[How to Create and Delete Users]]
 
