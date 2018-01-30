@@ -21,7 +21,7 @@ function makeScenario(): Scenario {
     var role2: Role = new Role("West", [dec3, dec4], [ind5, ind7, ind8], 'AA6C39');
     var role3: Role = new Role("Observer", [], [ind1, ind2, ind3, ind4], '226666');
 
-    var ret: Scenario = new Scenario([role1, role2,role3], 2017, 1, 396, 2500, new GameLogic(2), "Scenario 2p","scenario2");
+    var ret: Scenario = new Scenario([role1, role2, role3], 2017, 1, 396, 2500, new GameLogic(2), "Scenario 2p","scenario2");
     return ret;
 }
 ```
@@ -31,4 +31,4 @@ The decisions and indicators are defined as variables that are passed along to t
 constructor(p_roles: Role[], p_start, p_step, p_duration, p_delay, p_gameLogic, p_name: string, p_id: string)
 ```
 
-This means that in the default scenario the start year is 2017, number of steps in each iteration is one, the duration is 396 months which is 33 years, the delay of each step is 2500 ms, the game logic is the one specified in [mainGameLogic.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/mainGameLogic.ts), the name is "Scenario 2p", and the id is "scenario2". 
+This means that in the default scenario the roles are role1, role2 and role3 as defined above, the start year is 2017, number of steps in each iteration is one, the duration is 396 months which is 33 years, the delay of each step is 2500 ms, the game logic is the one specified in [mainGameLogic.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/mainGameLogic.ts), the name is "Scenario 2p", and the id is "scenario2". 
