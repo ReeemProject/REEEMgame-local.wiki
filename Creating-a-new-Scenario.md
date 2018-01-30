@@ -25,3 +25,8 @@ function makeScenario(): Scenario {
     return ret;
 }
 ```
+
+The decisions and indicators are defined as variables that are passed along to the roles in lists. The roles are then passed along to the scenario constructor. The arguments of the constructor of scenario are shown below. 
+```javascript
+constructor(p_roles: Role[], p_start, p_step, p_duration, p_delay, p_gameLogic, p_name: string, p_id: string)
+```
