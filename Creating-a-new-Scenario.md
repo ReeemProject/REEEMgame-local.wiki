@@ -1,4 +1,4 @@
-The scenario defines what indicators, decisions and roles are in the game. Furthermore the scenario defines the start year, the number of steps in each iteration, the duration of the simulation, the delay of each step and the game logic used in the simulation. The code below shows the default scenario.
+The scenario defines what indicators, decisions and roles are in the game. Furthermore the scenario defines the start year, the number of steps in each iteration (this is however not used at the moment), the duration of the simulation, the delay of each step and the game logic used in the simulation. The code below shows the default scenario.
 
 ```javascript
 function makeScenario(): Scenario {
@@ -35,4 +35,4 @@ constructor(p_roles: Role[], p_start, p_step, p_duration, p_delay, p_gameLogic, 
 
 This means that in the default scenario the roles are role1, role2 and role3 as defined above, the start year is 2017, number of steps in each iteration is one, the duration is 396 months which is 33 years, the delay of each step is 2500 ms, the game logic is the one specified in [mainGameLogic.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/gamelogic/mainGameLogic.ts), the name is "Scenario 2p", and the id is "scenario2". 
 
-A new scenario can be created by following this same structure. New indicators, decisions and roles can be introduced as described on the previous pages in this wiki and start year
+A new scenario can be created by following this same structure. New indicators, decisions and roles can be introduced as described on the previous pages in this wiki. However it is important that a role called "Observer" is present, as this is used as a default role. Start year, duration and delay can be whatever you want. As mentioned, step is not used at the moment. 
