@@ -30,3 +30,5 @@ The decisions and indicators are defined as variables that are passed along to t
 ```javascript
 constructor(p_roles: Role[], p_start, p_step, p_duration, p_delay, p_gameLogic, p_name: string, p_id: string)
 ```
+
+This means that in the default scenario the start 
