@@ -1,4 +1,4 @@
-# ReeemGame
+# REEEMgame
 The purpose of this game is to learn about energy systems. Participants will learn how different decisions affect the energy systems and the outcomes for other stakeholders. 
 
 This game has been created as part of the REEEM project. The REEEM project is an EU funded project which aims to gain a better understanding of how energy strategies can help the transition to a low-carbon EU energy society (http://www.reeem.org/). 
