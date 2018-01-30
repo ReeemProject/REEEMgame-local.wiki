@@ -17,3 +17,5 @@
 [[Introducing a new Score Factor]]
 
 [[Introducing a new Role]]
+
+[[Creating a new Scenario]]
