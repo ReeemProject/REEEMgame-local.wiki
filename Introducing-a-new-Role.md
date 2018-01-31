@@ -10,4 +10,4 @@ var ret: Scenario = new Scenario([role1, role2,role3, newRole], 2015, 1, 396, 25
 ```
 This role does not have access to any decisions and has access to two of the indicators.
 
-By doing this, the new role has been created. 
+By doing this, the new role has been created. You are encouraged to update the welcome message in [WelcomeDialog.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/public/express-publicDev/clientTypescript/ClientView/Dialogs/WelcomeDialog.ts) to include the new role.
