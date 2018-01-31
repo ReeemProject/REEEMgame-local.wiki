@@ -224,4 +224,6 @@ And by adding the line below to the for loop.
 data[i + 1][7] = this.m_history.getHistory().newScore[i];
 ``` 
 
-The new score has now been added to the game and is ready to use. The code that has been used in this example to add this new score to the game is included in the source code. Some of the code has been commented out to prevent it from influencing the game before it is ready. 
+The new score has now been added to the game and is ready to use. You are encouraged to update the welcome message in [WelcomeDialog.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/public/express-publicDev/clientTypescript/ClientView/Dialogs/WelcomeDialog.ts) to include the new score in the explanation.
+
+The code that has been used in this example to add this new score to the game is included in the source code. Some of the code has been commented out to prevent it from influencing the game before it is ready. 
