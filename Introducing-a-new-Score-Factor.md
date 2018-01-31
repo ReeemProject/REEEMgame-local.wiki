@@ -100,7 +100,7 @@ newScore: Math.round(this.m_gameLogic.getNewScoreKPIAt(p_month))
 The new score is now visible to the user and is included in the combined score. The next step is to add the new score to score history. The history is located in the file [clientSimulationHistory.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/public/express-publicDev/clientTypescript/clientModel/clientSimulationHistory.ts) and [SimulationHistory.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/ServerModel/SimulationHistory.ts). Fyrst the new score is added to the variable m_scoreHistory using the code below:
 ```javascript
 private m_scoreHistory: { combined: number[], social: number[], economic: number[], environmental: number[], newScore: number[] };
-```javascript
+```
 
 The new score must be added to setScoreHistory:
 ```javascript
