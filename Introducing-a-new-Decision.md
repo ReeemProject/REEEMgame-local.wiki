@@ -72,5 +72,6 @@ CalculateValue is invoked from CalculateMonthValues in [mainGameLogic.ts](https:
 ```javascript
 this.gdpPerPerson[orgID].CalculateValue(month, this.energySubsidies[orgID], this.investmentInRenewables[orgID], this.comfortableHousingTemperature[orgID], this.newDecision[orgID]);
 ```
+The new decision has now been created and is usable for participants. You are encouraged to update the welcome message in [WelcomeDialog.ts](https://github.com/ReeemProject/REEEMgame-local/blob/master/public/express-publicDev/clientTypescript/ClientView/Dialogs/WelcomeDialog.ts) to include an explanation of the new decision.
 
 The code that has been created for this example is included in the source code and is ready for you to fill in your own new decision. Some of the code has been commented out to prevent it from influencing the game before a new decision has been created. 
